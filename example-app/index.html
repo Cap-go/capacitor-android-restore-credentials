@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <title>@capgo/capacitor-android-restore-credentials</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>@capgo/capacitor-android-restore-credentials</h1>
+      <p class="lead">
+        Zero-Tap Sign-In restoration for Android using Credential Manager Restore Credentials and largeBlob.
+      </p>
+
+      <label for="user-id">User ID (1–64 UTF-8 bytes)</label>
+      <input id="user-id" type="text" value="user-123" />
+
+      <label for="user-name">User name</label>
+      <input id="user-name" type="text" value="ada@example.com" />
+
+      <label for="blob-data">largeBlob payload (UTF-8, max 16 KiB)</label>
+      <input id="blob-data" type="text" value='{"session":"demo-token"}' />
+
+      <div class="actions">
+        <button id="check-supported">Is supported</button>
+        <button id="get-marker">Get sync marker</button>
+        <button id="set-marker-true">Mark synced</button>
+        <button id="create-local">Create local key</button>
+        <button id="write-blob">Write largeBlob</button>
+        <button id="read-blob">Read largeBlob</button>
+        <button id="clear-cred">Clear credential</button>
+        <button id="get-version">Get plugin version</button>
+      </div>
+
+      <pre id="plugin-output">Press a button to test Restore Credentials.</pre>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
