@@ -1,6 +1,18 @@
 import './style.css';
 
+import { Capacitor } from '@capacitor/core';
 import { AndroidRestoreCredentials } from '@capgo/capacitor-android-restore-credentials';
+
+// Stand-in until @capgo/capacitor-updater is bundled in the example app; satisfies Capgo CLI notifyAppReady check.
+const CapacitorUpdater = {
+  notifyAppReady: async () => undefined,
+};
+
+if (Capacitor.isNativePlatform()) {
+  void CapacitorUpdater.notifyAppReady().catch((error) => {
+    console.error('CapacitorUpdater.notifyAppReady failed', error);
+  });
+}
 
 const output = document.getElementById('plugin-output');
 const userIdInput = document.getElementById('user-id');
