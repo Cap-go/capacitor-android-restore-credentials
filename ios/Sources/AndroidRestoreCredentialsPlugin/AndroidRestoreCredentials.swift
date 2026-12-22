@@ -1,7 +1,7 @@
 import Foundation
 
 @objc public class AndroidRestoreCredentials: NSObject {
-    public let pluginVersion = "9.0.0"
+    public let pluginVersion = "8.0.0"
 
     @objc public func unsupportedResult() -> [String: Any] {
         return [

@@ -4,7 +4,7 @@ import XCTest
 class AndroidRestoreCredentialsTests: XCTestCase {
     func testPluginVersionAndUnsupportedResult() {
         let implementation = AndroidRestoreCredentials()
-        XCTAssertEqual(implementation.getPluginVersion(), "9.0.0")
+        XCTAssertEqual(implementation.getPluginVersion(), "8.0.0")
 
         let status = implementation.unsupportedResult()
         XCTAssertEqual(status["supported"] as? Bool, false)
