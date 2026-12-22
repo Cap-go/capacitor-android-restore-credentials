@@ -12,6 +12,12 @@
 
 Capacitor plugin for **Android Restore Credentials** (Google Play's April 2027 **Zero-Tap Sign-In** restoration requirement). Works alongside any login method — email/password, OTP, OAuth, SSO, passkeys, or custom JWT — with no Social Login SDK, no Google OAuth Web Client ID, and no `assetlinks.json` required.
 
+## Documentation
+
+- **Plugin documentation:** https://capgo.app/docs/plugins/android-restore-credentials/
+- **Plugin page & tutorial:** https://capgo.app/plugins/capacitor-android-restore-credentials/
+- **All Capgo plugins:** https://capgo.app/plugins/
+
 ## Built and maintained with AI
 
 We build, improve and fix our plugins with heavy use of AI, so issues usually get fixed in under a day and pull requests get feedback the same day. A human still reviews, tests and merges 50+ pull requests daily.
@@ -279,11 +285,29 @@ When using standard WebAuthn server verification, follow Google's five backend r
 4. **Transition TTL vs immediate revocation:** Single-device sign-out before a transfer completes shares the same `credId`. Keep `credId` valid for a transition TTL if single-device sign-out should not break in-flight migrations, or revoke immediately if your security policy requires immediate single-device revocation.
 5. **Authoritative server revocation:** On password reset, global sign-out, or lost/stolen device reports, deactivate the affected `credId`(s) on your server immediately (returning HTTP `401 Unauthorized`).
 
+<!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
-- [@capgo/capacitor-social-login](https://github.com/Cap-go/capacitor-social-login) — includes basic `google#createRestoreCredential` / `google#getRestoreCredential` / `google#clearRestoreCredential` calls for apps already using Google Social Login.
-- [@capgo/capacitor-passkey](https://github.com/Cap-go/capacitor-passkey) — cross-platform WebAuthn passkeys with `navigator.credentials` shim.
-- [@capgo/capacitor-persistent-account](https://github.com/Cap-go/capacitor-persistent-account) — same-device reinstall account persistence (Android `AccountManager` / iOS Keychain).
+### Need more features? Full-suite Capgo plugins
+
+This plugin is a focused, lightweight package. If you need a broader authentication suite in one plugin:
+
+- [`@capgo/capacitor-social-login`](https://github.com/Cap-go/capacitor-social-login) ([docs](https://capgo.app/docs/plugins/social-login/)) — Full-suite Google, Apple, Facebook, Twitter/X, Telegram, LinkedIn, TikTok, and OAuth2 login. Includes basic `google#*RestoreCredential` calls when you already use Google Social Login.
+
+### Complementary Capgo plugins
+
+- [`@capgo/capacitor-passkey`](https://github.com/Cap-go/capacitor-passkey) ([docs](https://capgo.app/docs/plugins/passkey/)) — Cross-platform WebAuthn passkeys with a `navigator.credentials` shim on iOS and Android (reuses the same WebAuthn server verification stack).
+- [`@capgo/capacitor-oauth`](https://github.com/Cap-go/capacitor-oauth) ([docs](https://capgo.app/docs/plugins/oauth/)) — Lightweight generic OAuth 2.0 & OpenID Connect (PKCE S256) login for Okta, Auth0, Entra ID, Keycloak, and Cognito.
+- [`@capgo/capacitor-autofill-save-password`](https://github.com/Cap-go/capacitor-autofill-save-password) ([docs](https://capgo.app/docs/plugins/autofill-save-password/)) — Native Credential Manager and Keychain username/password autofill prompts.
+- [`@capgo/capacitor-secure-storage`](https://github.com/Cap-go/capacitor-secure-storage) ([docs](https://capgo.app/docs/plugins/secure-storage/)) — Encrypted local key-value storage backed by iOS Keychain and Android Keystore.
+- [`@capgo/capacitor-native-biometric`](https://github.com/Cap-go/capacitor-native-biometric) ([docs](https://capgo.app/docs/plugins/native-biometric/)) — Face ID, Touch ID, fingerprint, and device-PIN biometric step-up verification (recommended on sensitive screens after silent `uv = false` restore).
+- [`@capgo/capacitor-persistent-account`](https://github.com/Cap-go/capacitor-persistent-account) ([docs](https://capgo.app/docs/plugins/persistent-account/)) — Same-device reinstall account persistence (Android `AccountManager` / iOS Keychain), complementing new-device-only Restore Credentials.
+- [`@capgo/capacitor-icloud-kv`](https://github.com/Cap-go/capacitor-icloud-kv) — Cross-device non-secret state sync via iCloud KVS on iOS and Android Backup.
+- [`@capgo/capacitor-android-age-signals`](https://github.com/Cap-go/capacitor-android-age-signals) ([docs](https://capgo.app/docs/plugins/age-signals/)) — Google Play Age Signals API compliance plugin for Android.
+- [`@capgo/capacitor-updater`](https://github.com/Cap-go/capacitor-updater) ([docs](https://capgo.app/docs/plugins/updater/)) — Instant OTA live updates for Capacitor apps without app store review delays.
+
+Browse every Capgo Capacitor plugin in the [Capgo plugin directory](https://capgo.app/plugins/) and [plugin documentation](https://capgo.app/docs/plugins/), or view all repositories on [github.com/Cap-go](https://github.com/Cap-go).
+<!-- capgo-related-plugins:end -->
 
 ## API
 
